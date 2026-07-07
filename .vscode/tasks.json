@@ -1,0 +1,48 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build All (Release)",
+            "type": "shell",
+            "command": "cd build && cmake .. && cmake --build . --config Release",
+            "group": "build",
+            "problemMatcher": ["$msCompile"]
+        },
+        {
+            "label": "Build Engine (Debug)",
+            "type": "shell",
+            "command": "cd build && cmake .. -DCMAKE_BUILD_TYPE=Debug && cmake --build . --config Debug",
+            "group": "build"
+        },
+        {
+            "label": "Docker Build (Linux)",
+            "type": "shell",
+            "command": "docker compose build engine-linux",
+            "group": "build"
+        },
+        {
+            "label": "Docker Build All Versions",
+            "type": "shell",
+            "command": "docker compose build",
+            "group": "build"
+        },
+        {
+            "label": "Run Tests",
+            "type": "shell",
+            "command": "build/Release/engine_test.exe",
+            "group": "test"
+        },
+        {
+            "label": "Run Character7",
+            "type": "shell",
+            "command": "build/character7/Release/character7.exe",
+            "group": "test"
+        },
+        {
+            "label": "Benchmark",
+            "type": "shell",
+            "command": "docker compose run --rm bench",
+            "group": "test"
+        }
+    ]
+}

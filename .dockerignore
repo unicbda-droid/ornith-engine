@@ -1,0 +1,12 @@
+build/
+.git/
+.vs/
+.vscode/
+node_modules/
+__pycache__/
+*.pdb
+*.obj
+*.ilk
+*.log
+.gitignore
+.dockerignore

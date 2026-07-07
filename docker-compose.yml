@@ -1,0 +1,59 @@
+# ============================================================
+# OrnithEngine – Multi-Version Docker Orchestration
+# ============================================================
+# Build-Varianten:
+#   docker compose build engine-v1.0   # OpenGL + ECS + Physics + Profiler
+#   docker compose build engine-linux   # Native Linux build (WSL2-kompatibel)
+#   docker compose build engine-debug   # Debug + AddressSanitizer
+# ============================================================
+
+services:
+  # ── Engine v1.0 – Core Release ──────────────────────────
+  engine-v1.0:
+    build:
+      context: .
+      target: v1.0
+    image: ornith-engine:v1.0
+    volumes:
+      - .:/engine
+    command: cmake --build build --config Release
+
+  # ── Engine Linux Native Build ───────────────────────────
+  engine-linux:
+    build:
+      context: .
+      target: linux
+    image: ornith-engine:linux
+    volumes:
+      - .:/engine
+    command: cmake --build build-linux
+
+  # ── Engine Debug + ASAN ─────────────────────────────────
+  engine-debug:
+    build:
+      context: .
+      target: debug
+    image: ornith-engine:debug
+    volumes:
+      - .:/engine
+    command: cmake --build build-debug
+
+  # ── Unit Tests ──────────────────────────────────────────
+  engine-test:
+    build:
+      context: .
+      target: test
+    image: ornith-engine:test
+    depends_on:
+      - engine-v1.0
+    command: build/bin/engine_test
+
+  # ── Performance Benchmark ───────────────────────────────
+  engine-bench:
+    build:
+      context: .
+      target: bench
+    image: ornith-engine:bench
+    volumes:
+      - ./bench_results:/results
+    command: bash /bench.sh

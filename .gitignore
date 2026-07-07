@@ -1,0 +1,40 @@
+# Build
+build/
+**/Release/
+**/Debug/
+**/x64/
+*.obj
+*.exe
+*.lib
+*.dll
+*.pdb
+*.ilk
+*.exp
+
+# IDE
+.vs/
+*.suo
+*.user
+*.sln.docstates
+
+# VS Code (user-specific)
+.vscode/*.user
+.vscode/*.log
+
+# Docker
+.docker/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Temp
+*.tmp
+*.log
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+*.key
+*.pem
